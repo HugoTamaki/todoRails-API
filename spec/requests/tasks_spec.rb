@@ -22,4 +22,38 @@ describe "Tasks", type: :request do
       expect(JSON.parse(response.body)["name"]).to eq("New Task")
     end
   end
+
+  describe "PUT /update" do
+    let(:task) { tasks.first }
+    let(:update_params) { { task: { name: "Updated Task" } } }
+
+    it "updates an existing task" do
+      put "/tasks/#{task.id}", params: update_params
+
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)["name"]).to eq("Updated Task")
+    end
+  end
+
+  describe "GET /show" do
+    let(:task) { tasks.first }
+
+    it "returns a specific task" do
+      get "/tasks/#{task.id}"
+
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)["id"]).to eq(task.id)
+    end
+  end
+
+  describe "DELETE /destroy" do
+    let(:task) { tasks.first }
+
+    it "deletes a task" do
+      delete "/tasks/#{task.id}"
+
+      expect(response).to have_http_status(:ok)
+      expect(JSON.parse(response.body)["message"]).to eq("Task deleted")
+    end
+  end
 end
